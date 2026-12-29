@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique (catalogue, recherche, filtre, panier) en React et TypeScript.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Comparaison des deux ateliers
 
-## React Compiler
+**1. Appels à afficherPanier() et afficherCatalogue()**
+Atelier 1 : 5 appels à afficherPanier() et 2 appels directs à afficherCatalogue() (qui sert aussi deux fois d'écouteur). Atelier 2 : aucun, React réaffiche la page quand un état change.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**2. Fichiers identiques**
+types.ts, catalogue.ts, outils.ts, panier.ts et style.css. Les quatre premiers ne contiennent que des données et des calculs, sans affichage. Le style reste le même car les noms de classes sont conservés.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**3. Un avantage et une difficulté**
+Avantage : je ne mets plus la page à jour à la main, React réaffiche tout seul le compteur, le panier et le catalogue quand un état change. Difficulté : faire passer les fonctions comme `onAjouter` d'un composant à l'autre (App → Catalogue → CarteProduit)
